@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mixtape</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script>window.API_BASE_URL = {{ api_base_url | tojson }};</script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎧 Mixtape</h1>
+    <div class="api-target" id="api-target"></div>
+    <div class="user-picker">
+      <label for="user-select">Listening as</label>
+      <select id="user-select"></select>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="songs">Songs</button>
+    <button class="tab-btn" data-tab="playlists">Playlists</button>
+    <button class="tab-btn" data-tab="stats">Stats</button>
+    <button class="tab-btn" data-tab="feed">Feed</button>
+  </nav>
+
+  <div class="demo-bar">
+    <span class="demo-label">Demo shortcuts:</span>
+    <button class="demo-btn" data-demo="dup-search" title="Search for the seeded 3-tag song and confirm it appears once, not three times">🔁 Search dupes (#3)</button>
+    <button class="demo-btn" data-demo="last-song" title="Open a 7-song playlist and confirm the 7th song isn't dropped">📀 Last song (#5)</button>
+    <button class="demo-btn" data-demo="notify-setup" title="Switch to darius and pre-fill a search for one of nova's songs, ready to rate">🔔 Set up rating (#4)</button>
+    <button class="demo-btn" data-demo="notify-check" title="Switch to nova and refresh notifications to see the new song_rated notification">✅ Check notification (#4)</button>
+    <button class="demo-btn" data-demo="stale-feed" title="Switch to darius and open the feed — listening-now vs. activity, side by side">📡 Feed as darius (#2)</button>
+  </div>
+
+  <main>
+    <!-- Songs tab -->
+    <section id="tab-songs" class="tab-panel active">
+      <div class="panel-grid">
+        <div class="card wide">
+          <h2>Search songs</h2>
+          <form id="search-form" class="inline-form">
+            <input type="text" id="search-input" placeholder="Search by title or artist…" required />
+            <button type="submit">Search</button>
+          </form>
+          <p class="form-status" id="search-status"></p>
+          <div id="songs-list" class="song-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playlists tab -->
+    <section id="tab-playlists" class="tab-panel">
+      <div class="panel-grid">
+        <div class="card">
+          <h2>Create a playlist</h2>
+          <form id="create-playlist-form">
+            <label>Name <input type="text" name="name" placeholder="Road Trip Mix" required /></label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="is_collaborative" checked />
+              Collaborative
+            </label>
+            <button type="submit">Create playlist</button>
+            <p class="form-status" id="create-playlist-status"></p>
+          </form>
+        </div>
+        <div class="card wide">
+          <h2>View a playlist <span class="hint">(ordered by position — includes the last song)</span></h2>
+          <div class="inline-form">
+            <select id="playlist-select"></select>
+            <button id="view-playlist-btn">View songs</button>
+          </div>
+          <ol id="playlist-songs" class="event-list numbered"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats tab -->
+    <section id="tab-stats" class="tab-panel">
+      <div class="panel-grid">
+        <div class="card stat-card">
+          <span class="stat-label">Listening streak</span>
+          <span class="stat-value" id="stat-streak">–</span>
+          <span class="stat-unit">days</span>
+        </div>
+        <div class="card wide">
+          <h2>Notifications <span class="hint">(most recent first)</span></h2>
+          <button id="notifications-refresh-btn">Refresh</button>
+          <ul id="notifications-list" class="event-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feed tab -->
+    <section id="tab-feed" class="tab-panel">
+      <div class="panel-grid">
+        <div class="card wide">
+          <h2>Friends listening now <span class="hint">(last 30 minutes)</span></h2>
+          <button id="feed-refresh-btn">Refresh</button>
+          <ul id="listening-now-list" class="event-list"></ul>
+        </div>
+        <div class="card wide">
+          <h2>Activity feed <span class="hint">(all recent friend activity, no time cutoff)</span></h2>
+          <ul id="activity-list" class="event-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
