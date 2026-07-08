@@ -138,7 +138,9 @@ c55b9e7 fix: remove unnecessary outerjoin to song_tags in search_songs
 ad19323 fix: don't reset listening streak when the consecutive day is a Sunday
 ```
 
-(Screenshot of `git log --oneline bugfix/mixtape` to be attached at submission time.)
+On top of those, `b92204b` adds this submission doc, and `4256263`/`e5133ce`/`12a7624` add a small standalone demo UI (not part of the graded bug-hunt work — a frontend that exercises the fixed endpoints, kept as separate `feat:` commits so it's clearly distinguishable from the five fixes). Full `git log --oneline bugfix/mixtape`:
+
+![git log --oneline on bugfix/mixtape](git-log-oneline.png)
 
 ## Regression Test
 
