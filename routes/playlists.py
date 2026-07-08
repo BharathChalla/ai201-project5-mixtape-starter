@@ -1,10 +1,15 @@
 """routes/playlists.py — Mixtape playlist routes"""
 
 from flask import Blueprint, request, jsonify
-from services.playlist_service import create_playlist, get_playlist_songs, get_playlist, get_user_playlists
+from services.playlist_service import create_playlist, get_playlist_songs, get_playlist, get_user_playlists, list_playlists
 from services.notification_service import add_to_playlist
 
 playlists_bp = Blueprint("playlists", __name__)
+
+
+@playlists_bp.route("/", methods=["GET"])
+def list_all():
+    return jsonify(list_playlists())
 
 
 @playlists_bp.route("/", methods=["POST"])

@@ -94,3 +94,14 @@ def get_user_playlists(user_id: str) -> list[dict]:
     """
     playlists = db.session.query(Playlist).filter_by(created_by=user_id).all()
     return [p.to_dict() for p in playlists]
+
+
+def list_playlists() -> list[dict]:
+    """
+    Get all playlists, used by the UI to populate a playlist picker.
+
+    Returns:
+        A list of playlist dicts.
+    """
+    playlists = db.session.query(Playlist).all()
+    return [p.to_dict() for p in playlists]

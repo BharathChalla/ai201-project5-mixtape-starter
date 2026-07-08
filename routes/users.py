@@ -9,6 +9,13 @@ from services.notification_service import get_notifications, mark_as_read
 users_bp = Blueprint("users", __name__)
 
 
+@users_bp.route("/")
+def list_users():
+    """Return all users, used by the UI to populate a user picker."""
+    users = db.session.query(User).order_by(User.username).all()
+    return jsonify([u.to_dict() for u in users])
+
+
 @users_bp.route("/<user_id>")
 def get_user(user_id):
     user = db.session.get(User, user_id)
